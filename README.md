@@ -2,7 +2,7 @@
 
 **schwäbisch denke · logisch löse**
 
-A Sudoku teaching app with a Swabian AI teacher that explains human solving strategies in a mix of Schwäbisch, German, and English.
+A Sudoku teaching app with a Swabian teacher that explains human solving strategies in a mix of Schwäbisch, German, and English.
 
 ## Features
 
@@ -32,7 +32,7 @@ A Sudoku teaching app with a Swabian AI teacher that explains human solving stra
 
 ## Local Testing
 
-Just open `index.html` in a browser. No build step, no dependencies to install.
+Just open `index.html` in a browser (via a local server for offline mode).
 
 ```bash
 # Or use a local server for best results:
@@ -42,18 +42,23 @@ python3 -m http.server 8000
 
 ## Tech Stack
 
-- React 18 (via CDN)
-- Babel standalone (JSX transpilation in-browser)
-- Zero build step, single HTML file
+- React 18, bundled into `app.js` (nothing loads from a CDN, so it works in China and doesn't leak visits)
+- The teacher is scripted in the app: no AI, no API key, no server
+- Installable (manifest + icons) and works offline (`sw.js`)
 - Pure CSS, no frameworks
 
 ## Project Structure
 
 ```
-sudoku-meischter/
-├── index.html    ← the entire app (self-contained)
-└── README.md     ← you are here
+├── index.html            ← page shell
+├── app.js                ← built app (committed, so GitHub Pages needs no build)
+├── src/app.jsx           ← the source: edit here
+├── sw.js                 ← offline cache
+├── manifest.webmanifest  ← home-screen install
+└── icons/
 ```
+
+After editing `src/app.jsx`: `npm install && npm run build`, then commit `app.js` too.
 
 ## Keyboard Shortcuts
 
@@ -70,7 +75,7 @@ sudoku-meischter/
 - [ ] More strategies (Naked Pairs, Pointing Pairs)
 - [ ] Timer and statistics
 - [ ] Daily puzzle
-- [ ] PWA for homescreen install
+- [x] PWA for homescreen install, works offline
 - [ ] Python engine (backend on Google Cloud Run)
 
 ## License
