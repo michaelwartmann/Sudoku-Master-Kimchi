@@ -259,12 +259,14 @@ function generatePuzzle(difficulty) {
 // ============================================================
 // COLORS
 // ============================================================
+// Colours come from CSS variables in index.html (light paper by day, night when the phone is dark),
+// the same family look as the other Sunflower World apps.
 const C = {
-  bg:"#1a1a2e", surface:"#16213e", gridLine:"#1a4a7a",
-  gridBold:"#c9d1d9", cellBg:"#0d1b3e", cellGiven:"#e2e8f0",
-  cellUser:"#7aeccc", cellError:"#ff6b6b", cellSelected:"#1e4d8a",
-  accent:"#64ffda", accentDim:"#2a7a6a", text:"#c9d1d9",
-  textDim:"#6a7a8a", hint:"#ffd93d", swabian:"#ffb347", pair:"#c792ea",
+  bg:"var(--bg)", surface:"var(--surface)", gridLine:"var(--grid-line)",
+  gridBold:"var(--grid-bold)", cellBg:"var(--cell-bg)", cellGiven:"var(--cell-given)",
+  cellUser:"var(--cell-user)", cellError:"var(--cell-error)", cellSelected:"var(--cell-selected)",
+  accent:"var(--accent)", accentDim:"var(--accent-dim)", text:"var(--text)",
+  textDim:"var(--text-dim)", hint:"var(--hint)", swabian:"var(--swabian)", pair:"var(--pair)",
 };
 
 // ============================================================
@@ -272,12 +274,12 @@ const C = {
 // ============================================================
 function Cell({ r, c, val, isGiven, hasError, sel, sameUnit, sameNum, hlType, candidates, manualNotes, highlightsOn, onClick }) {
   let bgColor = C.cellBg;
-  if (hlType === "target") bgColor = "rgba(255,217,61,0.2)";
-  else if (hlType === "pair") bgColor = "rgba(199,146,234,0.15)";
-  else if (hlType === "unit") bgColor = "rgba(100,255,218,0.06)";
+  if (hlType === "target") bgColor = "color-mix(in srgb, var(--hint) 20%, transparent)";
+  else if (hlType === "pair") bgColor = "color-mix(in srgb, var(--pair) 15%, transparent)";
+  else if (hlType === "unit") bgColor = "color-mix(in srgb, var(--accent) 6%, transparent)";
   else if (sel) bgColor = C.cellSelected;
-  else if (highlightsOn && sameNum && val !== EMPTY) bgColor = "rgba(100,255,218,0.1)";
-  else if (highlightsOn && sameUnit) bgColor = "rgba(100,255,218,0.03)";
+  else if (highlightsOn && sameNum && val !== EMPTY) bgColor = "color-mix(in srgb, var(--accent) 10%, transparent)";
+  else if (highlightsOn && sameUnit) bgColor = "color-mix(in srgb, var(--accent) 3%, transparent)";
 
   const hasNotes = manualNotes && manualNotes.size > 0;
   const showCands = candidates && candidates.size > 0;
@@ -323,30 +325,30 @@ function SettingsPanel({ highlightsOn, setHighlightsOn, noteMode, setNoteMode, g
       touchAction:"manipulation",
     }} onClick={onClose}>
       <div onClick={e=>e.stopPropagation()} style={{
-        background:C.surface, borderRadius:"14px", padding:"20px",
+        background:C.surface, borderRadius:"24px", padding:"20px",
         width:"min(85vw, 360px)", border:`1px solid ${C.gridLine}`,
         boxShadow:"0 10px 40px rgba(0,0,0,0.5)",
       }}>
-        <h2 style={{fontSize:"1rem",color:C.swabian,marginBottom:"16px",letterSpacing:"0.1em"}}>
-          ⚙️ EISTELLUNGA
+        <h2 style={{fontFamily:"Fraunces, Georgia, serif",fontWeight:400,fontSize:"1.5rem",color:C.text,marginBottom:"16px"}}>
+          Eistellunga
         </h2>
 
         {/* Highlights toggle */}
         <div style={{marginBottom:"14px"}}>
-          <div style={{fontSize:"0.72rem",color:C.text,marginBottom:"6px",fontWeight:600}}>
+          <div style={{fontSize:"0.92rem",color:C.text,marginBottom:"6px",fontWeight:600}}>
             Markierunge
           </div>
           <div style={{display:"flex",gap:"6px"}}>
             {[{key:true,label:"🎯 Assisted",desc:"Zeile/Spalte/Zahl markiert"},{key:false,label:"🧠 Training",desc:"Koi Hilfe, du musch selber gugge!"}].map(({key,label,desc})=>(
               <button key={String(key)} onClick={()=>setHighlightsOn(key)} style={{
-                flex:1, padding:"8px 6px", borderRadius:"8px",
-                background:highlightsOn===key?"rgba(255,179,71,0.15)":C.cellBg,
+                flex:1, padding:"8px 6px", borderRadius:"12px",
+                background:highlightsOn===key?"color-mix(in srgb, var(--swabian) 15%, transparent)":C.cellBg,
                 border:`1px solid ${highlightsOn===key?C.swabian:C.gridLine}`,
                 color:highlightsOn===key?C.swabian:C.textDim,
-                fontSize:"0.65rem", textAlign:"center",
+                fontSize:"0.88rem", textAlign:"center",
               }}>
                 <div style={{fontWeight:700}}>{label}</div>
-                <div style={{fontSize:"0.55rem",marginTop:"3px",opacity:0.7}}>{desc}</div>
+                <div style={{fontSize:"0.78rem",marginTop:"3px",opacity:0.7}}>{desc}</div>
               </button>
             ))}
           </div>
@@ -354,7 +356,7 @@ function SettingsPanel({ highlightsOn, setHighlightsOn, noteMode, setNoteMode, g
 
         {/* Note mode */}
         <div style={{marginBottom:"14px"}}>
-          <div style={{fontSize:"0.72rem",color:C.text,marginBottom:"6px",fontWeight:600}}>
+          <div style={{fontSize:"0.92rem",color:C.text,marginBottom:"6px",fontWeight:600}}>
             Notize-Modus
           </div>
           <div style={{display:"flex",gap:"6px"}}>
@@ -364,14 +366,14 @@ function SettingsPanel({ highlightsOn, setHighlightsOn, noteMode, setNoteMode, g
               {key:"auto",label:"🤖 Vorlage",desc:"Auto-berechnet"},
             ].map(({key,label,desc})=>(
               <button key={key} onClick={()=>setNoteMode(key)} style={{
-                flex:1, padding:"8px 4px", borderRadius:"8px",
-                background:noteMode===key?"rgba(100,255,218,0.12)":C.cellBg,
+                flex:1, padding:"8px 4px", borderRadius:"12px",
+                background:noteMode===key?"color-mix(in srgb, var(--accent) 12%, transparent)":C.cellBg,
                 border:`1px solid ${noteMode===key?C.accent:C.gridLine}`,
                 color:noteMode===key?C.accent:C.textDim,
-                fontSize:"0.62rem", textAlign:"center",
+                fontSize:"0.85rem", textAlign:"center",
               }}>
                 <div style={{fontWeight:700}}>{label}</div>
-                <div style={{fontSize:"0.52rem",marginTop:"2px",opacity:0.7}}>{desc}</div>
+                <div style={{fontSize:"0.75rem",marginTop:"2px",opacity:0.7}}>{desc}</div>
               </button>
             ))}
           </div>
@@ -379,26 +381,26 @@ function SettingsPanel({ highlightsOn, setHighlightsOn, noteMode, setNoteMode, g
 
         {/* Grid scale */}
         <div style={{marginBottom:"16px"}}>
-          <div style={{fontSize:"0.72rem",color:C.text,marginBottom:"6px",fontWeight:600}}>
+          <div style={{fontSize:"0.92rem",color:C.text,marginBottom:"6px",fontWeight:600}}>
             Rätselgröße
           </div>
           <div style={{display:"flex",alignItems:"center",gap:"10px"}}>
-            <span style={{fontSize:"0.65rem",color:C.textDim}}>A</span>
+            <span style={{fontSize:"0.88rem",color:C.textDim}}>A</span>
             <input type="range" min="80" max="100" value={gridScale}
               onChange={e=>setGridScale(Number(e.target.value))}
               style={{flex:1, accentColor:C.accent, height:"20px"}} />
             <span style={{fontSize:"0.85rem",color:C.textDim}}>A</span>
           </div>
-          <div style={{textAlign:"center",fontSize:"0.55rem",color:C.textDim,marginTop:"2px"}}>
+          <div style={{textAlign:"center",fontSize:"0.78rem",color:C.textDim,marginTop:"2px"}}>
             {gridScale}%
           </div>
         </div>
 
         <button onClick={onClose} style={{
-          width:"100%", padding:"10px", borderRadius:"8px",
+          width:"100%", padding:"10px", borderRadius:"12px",
           background:C.accentDim, color:C.accent,
-          fontSize:"0.75rem", fontWeight:700, letterSpacing:"0.08em",
-        }}>FERTIG</button>
+          fontSize:"0.95rem", fontWeight:700,
+        }}>Fertig</button>
       </div>
     </div>
   );
@@ -615,27 +617,25 @@ function App() {
       <div style={{display:"flex", alignItems:"center", justifyContent:"space-between", width:gw, flexShrink:0}}>
         <div>
           <h1 style={{
-            fontSize:"clamp(1rem, 3.5vw, 1.3rem)", fontWeight:800, margin:0,
-            background:`linear-gradient(135deg, ${C.accent}, ${C.swabian})`,
-            WebkitBackgroundClip:"text", WebkitTextFillColor:"transparent",
-            letterSpacing:"0.08em",
-          }}>数独 SUDOKU-MEISCHTER</h1>
-          <p style={{fontSize:"0.5rem",color:C.textDim,margin:0,letterSpacing:"0.12em",fontStyle:"italic"}}>
+            fontFamily:"Fraunces, 'Noto Serif SC', Georgia, serif", fontSize:"clamp(1.25rem, 5.4vw, 1.6rem)", fontWeight:400, margin:0,
+            color:C.text, lineHeight:1.1,
+          }}>数独 Sudoku-Meischter</h1>
+          <p style={{fontSize:"0.8rem",color:C.textDim,margin:0}}>
             schwäbisch denke · logisch löse
           </p>
         </div>
         <button onClick={()=>setShowSettings(true)} style={{
-          background:C.cellBg, borderRadius:"8px", padding:"6px 10px",
-          color:C.textDim, fontSize:"1.1rem", border:`1px solid ${C.gridLine}`,
-        }}>⚙️</button>
+          background:C.surface, borderRadius:"12px", width:"44px", height:"44px", display:"grid", placeItems:"center",
+          color:C.text, border:`1px solid ${C.gridLine}`,
+        }} aria-label="Eistellunga"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg></button>
       </div>
 
       {/* Grid */}
       <div style={{
         width:gw, aspectRatio:"1",
         display:"grid", gridTemplateColumns:"repeat(9,1fr)", gridTemplateRows:"repeat(9,1fr)",
-        border:`2.5px solid ${C.gridBold}`, borderRadius:"5px", overflow:"hidden",
-        boxShadow:"0 0 40px rgba(100,255,218,0.06)", flexShrink:0,
+        border:`2px solid ${C.gridBold}`, borderRadius:"12px", overflow:"hidden",
+        boxShadow:"var(--grid-shadow)", flexShrink:0,
       }}>
         {Array.from({length:81}).map((_,idx)=>{
           const r=Math.floor(idx/9),c=idx%9;
@@ -663,9 +663,9 @@ function App() {
           return (
             <button key={n} onClick={()=>handleNumber(n)} style={{
               height:"clamp(36px, 8.5vw, 46px)",
-              background:done?"transparent":isNoteInput?"rgba(255,179,71,0.08)":C.surface,
+              background:done?"transparent":isNoteInput?"color-mix(in srgb, var(--swabian) 8%, transparent)":C.surface,
               border:`1px solid ${done?"transparent":isNoteInput?C.swabian:C.accentDim}`,
-              borderRadius:"6px", color:done?C.textDim:isNoteInput?C.swabian:C.accent,
+              borderRadius:"10px", color:done?C.textDim:isNoteInput?C.swabian:C.accent,
               fontSize:"clamp(0.85rem, 4vw, 1.2rem)", fontWeight:600,
               opacity:done?0.2:1, touchAction:"manipulation",
             }}>{n}</button>
@@ -674,7 +674,7 @@ function App() {
         <button onClick={()=>handleNumber(0)} style={{
           height:"clamp(36px, 8.5vw, 46px)",
           background:C.surface, border:`1px solid ${C.gridLine}`,
-          borderRadius:"6px", color:C.textDim,
+          borderRadius:"10px", color:C.textDim,
           fontSize:"clamp(0.7rem, 3vw, 0.9rem)", touchAction:"manipulation",
         }}>✕</button>
       </div>
@@ -683,25 +683,25 @@ function App() {
       <div style={{display:"flex", gap:"4px", width:gw, flexShrink:0}}>
         <button onClick={requestHint} disabled={!game||solved} style={{
           flex:3, padding:"9px 0",
-          background:game&&!solved?`linear-gradient(135deg,${C.accentDim},#1a5a4a)`:C.surface,
-          borderRadius:"8px", color:game&&!solved?C.accent:C.textDim,
-          fontSize:"0.7rem", fontWeight:700, letterSpacing:"0.06em",
+          background:game&&!solved?C.accent:C.surface,
+          borderRadius:"12px", color:game&&!solved?"var(--on-accent)":C.textDim,
+          fontSize:"0.92rem", fontWeight:700,
           opacity:game&&!solved?1:0.4, touchAction:"manipulation",
-        }}>💡 HINWEIS</button>
+        }}>💡 Hinweis</button>
         {hint && <button onClick={applyHint} style={{
           flex:2, padding:"9px 0",
-          background:"linear-gradient(135deg,#5a4a1a,#3a3510)",
-          borderRadius:"8px", color:C.hint,
-          fontSize:"0.7rem", fontWeight:700, touchAction:"manipulation",
-        }}>✓ EISETZE</button>}
+          background:"color-mix(in srgb, var(--hint) 22%, var(--surface))", border:"1px solid var(--hint)",
+          borderRadius:"12px", color:C.hint,
+          fontSize:"0.92rem", fontWeight:700, touchAction:"manipulation",
+        }}>✓ Eisetze</button>}
         {noteMode==="manual" && (
           <button onClick={()=>setIsNoteInput(p=>!p)} style={{
             flex:2, padding:"9px 0",
-            background:isNoteInput?"rgba(255,179,71,0.15)":C.surface,
+            background:isNoteInput?"color-mix(in srgb, var(--swabian) 15%, transparent)":C.surface,
             border:`1px solid ${isNoteInput?C.swabian:C.gridLine}`,
-            borderRadius:"8px", color:isNoteInput?C.swabian:C.textDim,
-            fontSize:"0.65rem", fontWeight:isNoteInput?700:400, touchAction:"manipulation",
-          }}>{isNoteInput?"✏️ NOTIZ AN":"✏️ NOTIZ"}</button>
+            borderRadius:"12px", color:isNoteInput?C.swabian:C.textDim,
+            fontSize:"0.88rem", fontWeight:isNoteInput?700:400, touchAction:"manipulation",
+          }}>{isNoteInput?"✏️ Notiz an":"✏️ Notiz"}</button>
         )}
       </div>
 
@@ -711,17 +711,17 @@ function App() {
       {/* Teacher Messages */}
       <div className="msgs" style={{
         width:gw, flex:"1 1 auto",
-        background:C.surface, borderRadius:"10px",
-        border:`1px solid rgba(255,179,71,0.15)`,
+        background:C.surface, borderRadius:"18px",
+        border:`1px solid color-mix(in srgb, var(--swabian) 15%, transparent)`,
         overflowY:"auto", minHeight:0, touchAction:"pan-y",
       }}>
         {messages.map((msg,i)=>(
           <div key={i} style={{
             padding:"8px 12px",
-            borderBottom:i<messages.length-1?`1px solid rgba(255,179,71,0.08)`:"none",
-            fontSize:"clamp(0.63rem, 2.3vw, 0.73rem)", lineHeight:1.55,
+            borderBottom:i<messages.length-1?`1px solid color-mix(in srgb, var(--swabian) 8%, transparent)`:"none",
+            fontSize:"clamp(0.88rem, 3.6vw, 0.98rem)", lineHeight:1.5,
           }}>
-            <span style={{color:C.swabian,fontWeight:800,fontSize:"0.56rem",letterSpacing:"0.08em"}}>MEISCHTER: </span>
+            <span style={{color:C.swabian,fontWeight:800,fontSize:"0.85rem"}}>Meischter: </span>
             {msg.text.split("**").map((part,j)=>
               j%2===1?<strong key={j} style={{color:C.accent}}>{part}</strong>:<span key={j}>{part}</span>
             )}
@@ -733,25 +733,25 @@ function App() {
       {/* New Game + Stats */}
       <div style={{width:gw, flexShrink:0, paddingBottom:"2px"}}>
         <div style={{display:"flex", gap:"4px", marginBottom:"3px"}}>
-          {[{key:"leicht",label:"LEICHT",emoji:"🌱"},{key:"mittel",label:"MITTEL",emoji:"🔥"},{key:"schwer",label:"SCHWER",emoji:"💀"}].map(({key,label,emoji})=>(
+          {[{key:"leicht",label:"Leicht",emoji:"🌱"},{key:"mittel",label:"Mittel",emoji:"🔥"},{key:"schwer",label:"Schwer",emoji:"💀"}].map(({key,label,emoji})=>(
             <button key={key} onClick={()=>startGame(key)} disabled={generating} style={{
               flex:1, padding:"9px 0",
-              background:difficulty===key&&game?"rgba(255,179,71,0.12)":C.surface,
+              background:difficulty===key&&game?"color-mix(in srgb, var(--swabian) 12%, transparent)":C.surface,
               border:`1px solid ${difficulty===key&&game?C.swabian:C.gridLine}`,
-              borderRadius:"8px", color:difficulty===key&&game?C.swabian:C.textDim,
-              fontSize:"0.6rem", fontWeight:700, letterSpacing:"0.1em",
+              borderRadius:"12px", color:difficulty===key&&game?C.swabian:C.textDim,
+              fontSize:"0.9rem", fontWeight:700,
               touchAction:"manipulation",
             }}>{generating&&difficulty===key?"⏳":`${emoji} ${label}`}</button>
           ))}
         </div>
         {game&&<div style={{
           display:"flex", justifyContent:"center", gap:"12px",
-          fontSize:"0.5rem", color:C.textDim, letterSpacing:"0.06em",
+          fontSize:"0.75rem", color:C.textDim,
         }}>
-          <span>ZÜG {moveCount}</span>
-          <span>HINWEIS {hintsUsed}</span>
-          <span>SERIE {streak}🔥</span>
-          <span>VORGABE {game.given}</span>
+          <span>Züg {moveCount}</span>
+          <span>Hinweis {hintsUsed}</span>
+          <span>Serie {streak}🔥</span>
+          <span>Vorgabe {game.given}</span>
           {!highlightsOn&&<span>🧠</span>}
         </div>}
       </div>

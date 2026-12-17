@@ -6,7 +6,8 @@
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="mobile-web-app-capable" content="yes">
-  <meta name="theme-color" content="#1a1a2e">
+  <meta name="theme-color" content="#F7F2E9" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#14251F" media="(prefers-color-scheme: dark)">
   <meta name="description" content="Sudoku-Meischter Kimchi — schwäbisch denke, logisch löse">
   <title>数独 Sudoku-Meischter Kimchi</title>
   <link rel="manifest" href="manifest.webmanifest">
@@ -14,6 +15,24 @@
   <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
   <meta name="apple-mobile-web-app-title" content="Kimchi">
   <style>
+    /* Same family look as the other Sunflower World apps: DM Sans + Fraunces, paper by day, night when the phone is dark. */
+    @font-face { font-family: "DM Sans"; src: url("fonts/dm-sans-regular.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+    @font-face { font-family: "DM Sans"; src: url("fonts/dm-sans-bold.woff2") format("woff2"); font-weight: 700; font-display: swap; }
+    @font-face { font-family: Fraunces; src: url("fonts/fraunces-regular.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+    :root {
+      color-scheme: light;
+      --bg: #F7F2E9; --surface: #FFFCF6; --grid-line: #D7CFC0; --grid-bold: #232C26; --cell-bg: #FFFCF6;
+      --cell-given: #232C26; --cell-user: #2F6A70; --cell-error: #9E3329; --cell-selected: #DCE7DB;
+      --accent: #29483D; --accent-dim: #A9BDB1; --on-accent: #FFFFFF; --text: #232C26; --text-dim: #626B61;
+      --hint: #A26F0C; --swabian: #9B4227; --pair: #6A4FA0; --grid-shadow: 0 8px 26px #232C2618;
+    }
+    @media (prefers-color-scheme: dark) { :root {
+      color-scheme: dark;
+      --bg: #14251F; --surface: #20352C; --grid-line: #3B5247; --grid-bold: #C4D0C2; --cell-bg: #1A2E26;
+      --cell-given: #FFF4E4; --cell-user: #9CD5D4; --cell-error: #FFB0A5; --cell-selected: #405B49;
+      --accent: #E8AE72; --accent-dim: #8C6A45; --on-accent: #232C26; --text: #FFF4E4; --text-dim: #A9B6AB;
+      --hint: #F2C56B; --swabian: #FFAD85; --pair: #C7A6F0; --grid-shadow: 0 8px 26px #00000050;
+    } }
     *, *::before, *::after {
       box-sizing: border-box;
       margin: 0; padding: 0;
@@ -21,21 +40,17 @@
       -webkit-touch-callout: none;
     }
     html, body { height: 100%; overflow: hidden; overscroll-behavior: none; touch-action: manipulation; user-select: none; -webkit-user-select: none; }
-    body {
-      font-family: 'SF Mono', 'Fira Code', 'JetBrains Mono', 'Cascadia Code', 'Consolas', monospace;
-      background: linear-gradient(170deg, #0f0f23 0%, #1a1a2e 40%, #0d1117 100%);
-      color: #c9d1d9;
-    }
+    body { font-family: "DM Sans", system-ui, -apple-system, "Segoe UI", sans-serif; background: var(--bg); color: var(--text); -webkit-font-smoothing: antialiased; }
     #root { height: 100%; }
     button { font-family: inherit; border: none; outline: none; cursor: pointer; touch-action: manipulation; }
-    button:active { transform: scale(0.95); transition: transform 0.05s; }
+    button:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+    button:active { transform: scale(0.96); transition: transform 0.05s; }
     .msgs::-webkit-scrollbar { width: 3px; }
     .msgs::-webkit-scrollbar-track { background: transparent; }
-    .msgs::-webkit-scrollbar-thumb { background: rgba(255,179,71,0.2); border-radius: 3px; }
+    .msgs::-webkit-scrollbar-thumb { background: var(--grid-line); border-radius: 3px; }
   </style>
 </head>
 <body>
-  <div id="root"></div>
   <div id="root"></div>
   <!-- app.js is built from src/app.jsx (npm run build); React is bundled in, nothing loads from outside -->
   <script src="app.js"></script>
